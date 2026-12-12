@@ -23,6 +23,6 @@ urlpatterns = [
     path('registration/', registrationForm, name='registration'),
     path('main', main_p, name='main_page'),
     path('email', email, name='email'),
-    path('code', code, name='code'),
+    path('code/<str:code_type>', code, name='code'),
     path('password', password, name='password')
 ]

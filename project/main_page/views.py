@@ -29,16 +29,31 @@ def registrationForm(req):
         users = registration.objects.all().values()
 
         if form.is_valid():
-            user = list(filter(lambda u: u['email'] == form.cleaned_data.get('email') or u['username'] == form.cleaned_data.get('username'), users))
+            email = form.cleaned_data.get('email')
+            username = form.cleaned_data.get('username')
+            user = list(filter(lambda u: u['email'] == email or u['username'] == username, users))
+
             if len(user) > 0:
                 return render(req, 'registration.html', {'form': regForm(), 'error': 'This email or username already exists'})
+            
             else:
-                form.save()
-                return render(req, 'registration.html', {'message': 'Registration completed successfully'})
-        return render(req, 'index.html')
+                code = str(uuid.uuid4()).split('-')[0]
+                req.session['code'] = code
+                req.session['email'] = email
+                req.session['registration_data'] = form.cleaned_data
+
+                try:
+                    send_mail('ToDoApp.co', f'this is code {code}', settings.EMAIL_HOST_USER, [email])
+                    return redirect('code', code_type='login')
+                
+                except Exception as error:
+                    return render(req, 'registration.html', {'form': form, 'message': f"{error}"})
+                
+        return render(req, 'registration.html', {'form': form})
     return render(req, 'registration.html', {'form': regForm()})
 
-# მეილზე კოდის გაგზავნა
+
+# მეილზე კოდის გაგზავნა პაროლის აღსადგენად
 def email(req):
     if req.method == 'POST':
         email = req.POST.get('email')
@@ -49,8 +64,8 @@ def email(req):
             try:
                 req.session['code'] = code
                 req.session['email'] = email
-                send_mail('ToDoApp.co', f'this is code {code}', settings.EMAIL_HOST_USER, [email])
-                return redirect('code')
+                send_mail('ToDoApp.co', f'this is code {code}', settings.EMAIL_HOST_USER, [email], fail_silently=False)
+                return redirect('code', code_type='password')
 
             except Exception as error:
                 return render(req, 'email.html', {'message': error})
@@ -61,17 +76,24 @@ def email(req):
     return render(req, 'email.html')
 
 # კოდის შეყვანა
-def code(req):
+def code(req, code_type):
     code = req.session.get('code')
 
     if code:
         if req.method == 'POST':
             user_code = req.POST.get('code')
+            
             if code == user_code:
-                return redirect('password')
+                reg_data = req.session.get('registration_data')
+                
+                if reg_data:
+                    registration.objects.create(**reg_data)
+                    
+                    del req.session['registration_data']
+                
+                return redirect(code_type)
             else:
                 return render(req, 'code.html', {'message': 'code is not correct'})
-
     return render(req, 'code.html')
 
 # პაროლის შეცვლა

@@ -9,6 +9,7 @@
     <p>{{ username }}</p>
 </div>
 {% endblock %}
+
 {% block content %}
 <section class="flex items-center justify-center w-full flex-col h-[85vh] gap-[50px]">
     <div class="flex items-center gap-[10px] flex-col">
@@ -17,8 +18,7 @@
     </div>
     <section class="text-white flex items-center justify-center w-full gap-[20px]">
         <a href="{% url 'tasks' %}">
-            <div
-                class="group relative w-40 h-40 flex items-center justify-center bg-slate-850 rounded-lg backdrop-blur-[2px] overflow-hidden border border-slate-700">
+            <div class="group relative w-40 h-40 flex items-center justify-center bg-slate-850 rounded-lg backdrop-blur-[5px] overflow-hidden border border-slate-700">
                 <div
                     class="absolute top-0 -left-[100%] w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 transition-all duration-700 group-hover:left-[100%]">
                 </div>
@@ -30,7 +30,7 @@
         </a>
         <a href="{% url 'tasks' %}">
             <div
-                class="group relative w-40 h-40 flex items-center justify-center bg-slate-850 rounded-lg backdrop-blur-[2px] overflow-hidden border border-slate-700 translate-y-[20px]">
+                class="group relative w-40 h-40 flex items-center justify-center bg-slate-850 rounded-lg backdrop-blur-[5px] overflow-hidden border border-slate-700 translate-y-[20px]">
                 <div
                     class="absolute top-0 -left-[100%] w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 transition-all duration-700 group-hover:left-[100%]">
                 </div>
@@ -41,7 +41,7 @@
         </a>
         <a href="{% url 'tasks' %}">
             <div
-                class="group relative w-40 h-40 flex items-center justify-center bg-slate-850 rounded-lg backdrop-blur-[2px] overflow-hidden border border-slate-700 -translate-y-[10px]">
+                class="group relative w-40 h-40 flex items-center justify-center bg-slate-850 rounded-lg backdrop-blur-[5px] overflow-hidden border border-slate-700 -translate-y-[10px]">
                 <div
                     class="absolute top-0 -left-[100%] w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 transition-all duration-700 group-hover:left-[100%]">
                 </div>
